@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hwali Mambo – Portfolio SIG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional : un dossier de travail qu'un recruteur parcourt en deux minutes
+   IDEA un atlas cartographique imprimé : chaque mission est une planche encadrée d'un filet, avec sa légende
+   PICTURE la planche du bassin de Kindu (4 dates, 2000–2025) en grand dans le premier écran
+   COLOUR blanc papier, encre vert-noir, vert forêt dominant, vermillon des alertes, bleu des eaux
+   TYPE Barlow Condensed (lettrage de carte) + Source Sans 3
+   LAYOUT bandeau vert plein, puis planche principale large + colonne de chiffres ; téléphone : nom, planche, chiffres */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1511);--ink:light-dark(#14201a,#e6efe9);--soft:light-dark(#4b5a52,#a9bbb0);--rule:light-dark(#c9d3cd,#2a3a31);--forest:light-dark(#1d5e36,#2f8a52);--deep:light-dark(#123d24,#0f2b1b);--alert:light-dark(#d63a17,#ff6a45);--water:light-dark(#2a74a8,#6fb2e2);--panel:light-dark(#eef4f0,#14211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--water)}
+img{max-width:100%;display:block}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding-block:clamp(22px,3vw,36px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(38px,5.4vw,56px);color:#fff}
+.top p{margin:6px 0 0;color:#cfe3d6;font-size:18px;max-width:46ch}
+.contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15.5px}
+.contact a,.contact span{color:#fff;text-decoration:none;border-bottom:1px solid #6fa985;padding-bottom:1px}
+nav.scroll{display:flex;gap:6px 20px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);font-weight:600;font-size:15px;background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:6px 0}
+nav.scroll a:hover{color:var(--forest)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+</style>
+<header class="top band">
+  <div class="wrap">
+    <div>
+      <h1>Hwali Mambo</h1>
+      <p>Spécialiste SIG, télédétection et analyse spatiale du risque. Ingénieur agronome (Eaux et Forêts), Bukavu, RDC.</p>
+    </div>
+    <div class="contact">
+      <span>hwalimambo@gmail.com</span>
+      <a href="https://www.linkedin.com/in/hwali-mambo">LinkedIn</a>
+      <span>Français · Kiswahili · Anglais (C1)</span>
+    </div>
+  </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+  <a href="#ficr">Alerte précoce FICR</a><a href="#kindu">Bassin de Kindu</a><a href="#sisbe">SISBE</a><a href="#giz">Restauration Sud-Kivu</a><a href="#rfn">Paysage Est</a><a href="#wri">Agriculture et déforestation</a><a href="#irangi">Irangi 2050</a><a href="#outils">Outils</a>
+</nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;align-items:start}
+.plate{border:1.5px solid var(--ink);padding:8px;background:var(--bg);position:relative}
+.plate::after{content:"";position:absolute;inset:3px;border:1px solid var(--rule);pointer-events:none}
+.plate button{all:unset;cursor:zoom-in;display:block;width:100%}
+.plate button:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.plate img{width:100%;height:auto;background:#fff}
+.cap{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.4}
+.nd{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--alert)}
+.hero h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:10px}
+.hero p{margin:0 0 14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(26px,2.6vw,32px);line-height:1;color:var(--forest);white-space:nowrap}
+.figs b.al{color:var(--alert)}
+.figs span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band" id="kindu">
+  <div class="wrap">
+    <figure class="plate" style="margin:0">
+      <button data-cap="Couverture et utilisation des terres du bassin de Kindu en 2000, 2015, 2020 et 2025 (Landsat 5/7/8, Sentinel-2)."><img src="carte-01.jpg" alt="Quatre cartes de l'occupation du sol du bassin de Kindu en 2000, 2015, 2020 et 2025" width="1600" height="1131"></button>
+      <figcaption class="cap">Bassin d'approvisionnement de Kindu, 2000–2025 : classification en six classes sous Google Earth Engine, mise en page ArcGIS Pro. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption>
+    </figure>
+    <div>
+      <h2>Bassin de Kindu : 25 ans de recul forestier cartographiés pour une stratégie provinciale</h2>
+      <p>Expert SIG et télédétection pour NIRAS-DFS / Coopération allemande (GIZ), via Green Revolution Initiatives, 2026. Ces analyses fondent la stratégie bois-énergie du Maniema 2027–2031 et son schéma directeur.</p>
+      <p>Classification multi-dates, détection des points chauds et des alertes GLAD par chefferie, croisement avec les sites de carbonisation géoréférencés, bilan offre-demande spatialisé et zonage production / restauration / restriction.</p>
+      <div class="figs">
+        <div><b class="al">≈ 20 000 ha</b><span>de forêt perdus chaque année dans le bassin, 2020–2025</span></div>
+        <div><b class="al">95 %</b><span>de forêt dense perdue à Wasongola depuis 2000</span></div>
+        <div><b>≈ 3,2 Mt</b><span>de bois par an : offre renouvelable des 10 entités du bassin</span></div>
+        <div><b>602</b><span>enquêtes gérées et contrôlées, 10 enquêteurs formés</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.strip .plate img{aspect-ratio:4/3;object-fit:contain}
+@media(max-width:820px){.strip{grid-template-columns:minmax(0,1fr)}}
+.sec{border-top:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 40px;margin-bottom:22px;align-items:start}
+.head h2{font-size:clamp(30px,3.6vw,40px)}
+.meta{font-size:14.5px;color:var(--soft);margin-top:8px}
+.head p{margin:0 0 10px}
+.head ul{margin:0;padding-left:1.1em}
+.head li{margin-bottom:4px}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap strip">
+    <figure class="plate" style="margin:0"><button data-cap="Couverture et utilisation des terres du bassin de Kindu en 2025."><img src="carte-02.jpg" alt="Carte de l'occupation du sol du bassin de Kindu en 2025"></button><figcaption class="cap">Occupation du sol 2025, bassin de Kindu. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+    <figure class="plate" style="margin:0"><button data-cap="Taux annuel d'évolution de la forêt par chefferie et secteur, 2000–2025."><img src="carte-03.jpg" alt="Carte du taux annuel d'évolution de la forêt par chefferie"></button><figcaption class="cap">Taux annuel d'évolution de la forêt par chefferie, 2000–2025. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+    <figure class="plate" style="margin:0"><button data-cap="Alertes de déforestation confirmées par chefferie, 2022–2026, et leur évolution."><img src="carte-04.jpg" alt="Cartes des alertes de déforestation par chefferie"></button><figcaption class="cap">Alertes de déforestation par chefferie, 2022–2026. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+  </div>
+</section>
+
+<style>
+.note{background:var(--panel);border-left:4px solid var(--water);padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px}
+.note h3{font-size:22px;margin-bottom:6px}
+.note p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13.5px;border:1px solid var(--rule);padding:3px 9px;border-radius:999px;background:var(--bg)}
+@media(max-width:820px){.note{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="ficr">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Alerte précoce des épidémies d'origine hydrique</h2><div class="meta">Expert SIG et analyse spatiale · FICR (Croix-Rouge), via GRI · depuis novembre 2026 · Sud-Kivu, Tanganyika, Kinshasa</div></div>
+      <div>
+        <p>Étude de faisabilité d'un système intégré de prévision et d'alerte précoce du choléra, de la typhoïde et des diarrhées aiguës. Volet spatial mené avec l'hydrologue-climatologue de la mission :</p>
+        <ul>
+          <li>exposition aux inondations pluviales, fluviales et lacustres (cartes Fathom, MNT, niveaux lacustres) et superficies inondables par aire de santé ;</li>
+          <li>base de données spatio-temporelle par zone ou aire de santé et semaine épidémiologique : séries SNIS/DHIS2, pluies CHIRPS, population, déplacements internes ;</li>
+          <li>classification multicritère des aires de santé prioritaires, pondérations et incertitudes explicitées.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <div><h3>Pourquoi aucune carte ici</h3><p>Données à ne pas partager. L'étude est en cours et repose sur des données sanitaires : les cartes restent réservées au client et à ses partenaires.</p></div>
+      <div class="tags"><span>Fathom</span><span>CHIRPS</span><span>SNIS / DHIS2</span><span>DTM-OIM</span><span>Analyse multicritère</span><span>QGIS / ArcGIS Pro</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="sisbe">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>SISBE : suivre les flux de bois-énergie</h2><div class="meta">Consultant technique · NIRAS-DFS / GIZ pour le ministère de l'Environnement (MEDD-NEC), via GRI · 2025–2026 · Maniema, Sud-Kivu, Kinshasa</div></div>
+      <div>
+        <p>Digitalisation du Système d'information et de suivi du bois-énergie, qui suit les flux de charbon de bois issus de production durable et non durable : plateforme web, application mobile, tableaux de bord et cartographie.</p>
+        <ul>
+          <li>Stock forestier et offre renouvelable estimés par télédétection au Sud-Kivu et au Maniema ; base géospatiale transférée dans le SISBE.</li>
+          <li>Co-formation de 25 agents provinciaux et de 6 agents du ministère national pour le transfert technique du système.</li>
+          <li>Formation et supervision de 11 enquêteurs : 1 162 ménages enquêtés.</li>
+        </ul>
+        <p><a href="https://www.sisbe-rdc.com/">Ouvrir la plateforme SISBE (sisbe-rdc.com)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="giz">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Où restaurer en priorité au Sud-Kivu</h2><div class="meta">Consultant junior SIG · Coopération allemande (GIZ), programme BGF · 2024 · Ngweshe, Basile, Luindi, Kabare, Idjwi</div></div>
+      <div>
+        <p>Évolution du couvert forestier 2019–2024 par classification Random Forest d'images Sentinel-2, test d'autocorrélation spatiale (Moran) des zones de déforestation et de reforestation, puis cartes de priorité de restauration par analyse multicritère : transitions, occupation 2024, pentes, distances aux localités, aux routes et aux cours d'eau.</p>
+        <p>À Ngweshe : 3 667 ha de forêt primaire perdus (−17,8 %), mais +7 025 ha de forêts secondaires et +7 793 ha de boisements.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <figure class="plate" style="margin:0"><button data-cap="Zones prioritaires pour la restauration forestière à Ngweshe (trois classes de priorité)."><img src="carte-05.jpg" alt="Carte des zones prioritaires de restauration à Ngweshe"></button><figcaption class="cap">Zones prioritaires de restauration, Ngweshe. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+      <figure class="plate" style="margin:0"><button data-cap="Changement d'occupation des terres 2019–2024 dans la chefferie de Ngweshe."><img src="carte-06.jpg" alt="Carte des changements d'occupation des terres à Ngweshe entre 2019 et 2024"></button><figcaption class="cap">Changements 2019–2024, Ngweshe. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+      <figure class="plate" style="margin:0"><button data-cap="Incendies recensés dans les chefferies étudiées, 2019–2024."><img src="carte-07.jpg" alt="Carte des incendies recensés dans les chefferies étudiées"></button><figcaption class="cap">Incendies recensés, 2019–2024. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="rfn">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Paysage Est : 11,7 millions d'hectares suivis de 2015 à 2025</h2><div class="meta">Consultant junior · Rainforest Foundation Norway, via GRI · 2025 · Nord-Kivu, Sud-Kivu, Maniema</div></div>
+      <div>
+        <p>Classification Random Forest de Landsat 8 et 9 (2015, 2020, 2025), analyse des transitions et indice d'intégrité des paysages forestiers (FLII) pour la stratégie d'investissement du Fonds communautaire pour les forêts.</p>
+        <p>La forêt primaire passe de 68,3 % à 66 % du paysage ; le complexe champs-jachères de 6,2 % à 8 %. Cartographie croisée avec les entretiens des parties prenantes pour situer usages et conflits.</p>
+      </div>
+    </div>
+    <div class="strip" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+      <figure class="plate" style="margin:0"><button data-cap="Changement d'utilisation des terres dans le paysage Est entre 2015 et 2025."><img src="carte-08.jpg" alt="Carte des changements d'utilisation des terres du paysage Est 2015–2025"></button><figcaption class="cap">Changements 2015–2025, paysage Est. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+      <figure class="plate" style="margin:0" id="wri"><button data-cap="Utilisation des terres et couverture forestière du Sud-Kivu en 2024 (étude WRI)."><img src="carte-09.jpg" alt="Carte de l'utilisation des terres du Sud-Kivu en 2024"></button><figcaption class="cap"><b>Agriculture et déforestation</b> · World Resources Institute, via GRI, 2024–2025. Taux annuel de déforestation passé de 0,68 % à 1,66 % au Sud-Kivu entre 2004–2013 et 2014–2023 ; 444 enquêtes ménages analysées sous R (ACM, CHA). <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="irangi">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Irangi : trente ans d'occupation du sol et deux scénarios pour 2050</h2><div class="meta">Mémoire d'ingénieur · Université Catholique de Bukavu · 2024 · Mwenga, Sud-Kivu</div></div>
+      <div>
+        <p>Classification Random Forest de quatre dates Landsat (précision globale 96,7 %, kappa 0,92 en 2024), inventaire de 32 placettes, simulation de l'occupation du sol par réseau de neurones (Land Change Modeler, précision 96,2 %) et stocks de carbone avec InVEST.</p>
+        <p>La forêt dense passe de 59,95 % à 21,96 % du groupement entre 1995 et 2024, et le stock de carbone forestier passe d'environ 595 000 t à 309 000 t.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <figure class="plate" style="margin:0"><button data-cap="Dynamique spatio-temporelle de l'occupation du sol d'Irangi : 1995, 2005, 2015, 2024."><img src="carte-10.jpg" alt="Cartes de l'occupation du sol d'Irangi de 1995 à 2024"></button><figcaption class="cap">Occupation du sol, 1995–2024. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+      <figure class="plate" style="margin:0"><button data-cap="Occupation du sol simulée en 2050 : scénarios d'anthropisation et de restauration."><img src="carte-11.jpg" alt="Cartes des scénarios d'occupation du sol en 2050"></button><figcaption class="cap">Scénarios 2050. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+      <figure class="plate" style="margin:0"><button data-cap="Modélisation prédictive du stock de carbone : 2024 et les deux scénarios 2050 (InVEST)."><img src="carte-12.jpg" alt="Cartes du stock de carbone en 2024 et en 2050"></button><figcaption class="cap">Stock de carbone, 2024 et 2050. <span class="nd">Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.tools{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:22px 32px}
+.cols h3{font-size:22px;color:var(--forest);margin-bottom:6px}
+.cols p{margin:0;font-size:15.5px}
+.train{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+.train h3{font-size:22px;margin-bottom:8px}
+.train ul{margin:0;padding-left:1.1em;columns:2 20em;column-gap:32px}
+.train li{margin-bottom:4px;break-inside:avoid}
+footer{background:var(--deep);color:#cfe3d6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a,footer b{color:#fff}
+</style>
+<section class="band tools" id="outils">
+  <div class="wrap">
+    <h2 style="font-size:clamp(30px,3.6vw,40px);margin-bottom:20px">Outils et méthodes</h2>
+    <div class="cols">
+      <div><h3>SIG et analyse spatiale</h3><p>ArcGIS Pro, QGIS, ModelBuilder ; points chauds, autocorrélation de Moran, analyse multicritère, fragmentation, zonage.</p></div>
+      <div><h3>Télédétection</h3><p>Google Earth Engine, Landsat, Sentinel-2, Planet ; Random Forest, détection de changements, alertes GLAD, ENVI, TerrSet.</p></div>
+      <div><h3>Données et modèles</h3><p>R, Python, PostgreSQL/SQL ; contrôle qualité, séries SNIS/DHIS2 et CHIRPS, Land Change Modeler, InVEST, MaxEnt.</p></div>
+      <div><h3>Terrain et diffusion</h3><p>ODK, KoboCollect, GPS ; ArcGIS Online, StoryMaps, Dashboards, Power BI.</p></div>
+    </div>
+    <div class="train">
+      <h3>Formations données</h3>
+      <ul>
+        <li>30 agents de conservation (PNKB, Réserve d'Itombwe, CRSN-Lwiro) au SIG et à la télédétection, 2025</li>
+        <li>25 agents provinciaux et 6 agents du ministère national au SISBE, 2025–2026</li>
+        <li>11 enquêteurs au Sud-Kivu et au Maniema, collecte mobile, 2025</li>
+        <li>10 enquêteurs à Kindu, dont 3 agents de l'État, 2026</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">
+    <span><b>Hwali Mambo</b> · Bukavu, Sud-Kivu, RDC · hwalimambo@gmail.com · <a href="https://www.linkedin.com/in/hwali-mambo">LinkedIn</a></span>
+    <span>Cartes extraites des rapports de mission et du mémoire d'ingénieur de l'auteur. Données à ne pas partager ni réutiliser sans l'accord de l'auteur et des commanditaires.</span>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;max-width:min(96vw,1400px);max-height:94vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,12,8,.82)}
+dialog img{max-height:82vh;width:auto;margin:0 auto}
+.dbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;font-size:15px}
+.dbar button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+</style>
+<dialog id="lb" aria-label="Carte agrandie">
+  <img id="lbimg" alt="">
+  <div class="dbar"><span id="lbcap"></span><button id="lbclose" type="button">Fermer</button></div>
+</dialog>
+<script>
+{
+  const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');
+  for(const b of document.querySelectorAll('.plate button')){
+    b.addEventListener('click',()=>{im.src=b.querySelector('img').src;im.alt=b.querySelector('img').alt;cap.textContent=b.dataset.cap+' Diffusion restreinte : ne pas partager ni réutiliser cette carte sans accord.';try{lb.showModal()}catch(e){lb.setAttribute('open','')}});
+  }
+  document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>
